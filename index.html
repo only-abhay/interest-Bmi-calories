@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multi Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Calculator Tools</h1>
+
+<!-- Interest Calculator -->
+<div class="card">
+<h2>Interest Calculator</h2>
+
+<input type="number" id="principal" placeholder="Principal Amount">
+<input type="number" id="rate" placeholder="Interest Rate (%)">
+<input type="number" id="time" placeholder="Time (Years)">
+
+<button class="btn1"">Calculate Interest</button>
+
+<p class="result" id="interestResult"></p>
+</div>
+
+
+<!-- BMI Calculator -->
+<div class="card">
+<h2>BMI Calculator</h2>
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+<input type="number" id="height" placeholder="Height (cm)">
+
+<button class="btn2">Calculate BMI</button>
+
+<p class="result" id="bmiResult"></p>
+</div>
+
+
+<!-- Calories Calculator -->
+<div class="card">
+<h2>Calories Calculator</h2>
+
+<input type="number" id="age" placeholder="Age">
+<input type="number" id="calWeight" placeholder="Weight (kg)">
+<input type="number" id="calHeight" placeholder="Height (cm)">
+
+<button class="btn3">Calculate Calories</button>
+
+<p class="result" id="calorieResult"></p>
+</div>
+
+</div>
+<script src="app.js"></script>
+
+<script>
+document.querySelector(".btn1").addEventListener(
+    "click",
+    ()=>{
+let p = document.getElementById("principal").value;
+let r = document.getElementById("rate").value;
+let t = document.getElementById("time").value;
+
+let interest = (p * r * t) / 100;
+
+document.getElementById("interestResult").innerText =
+"Interest = " + interest;
+    }
+)
+
+document.querySelector(".btn2").addEventListener(
+    "click",
+    ()=>{
+
+let weight = document.getElementById("weight").value;
+let height = document.getElementById("height").value / 100;
+
+let bmi = weight / (height * height);
+
+document.getElementById("bmiResult").innerText =
+"BMI = " + bmi.toFixed(2);
+    }
+)
+document.querySelector(".btn3").addEventListener(
+    "click",
+    ()=>{
+let age = document.getElementById("age").value;
+let weight = document.getElementById("calWeight").value;
+let height = document.getElementById("calHeight").value;
+
+let calories = 10*weight + 6.25*height - 5*age + 5;
+
+document.getElementById("calorieResult").innerText =
+"Estimated Calories = " + calories + " kcal/day";
+    }
+)
+
+</script>
+
+</body>
+</html>
